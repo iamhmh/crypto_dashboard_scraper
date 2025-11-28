@@ -572,20 +572,4 @@ r["ts"].replace(tzinfo=timezone.utc).astimezone(PARIS_TZ)
 
 MIT License
 
----
 
-## 👥 Auteurs
-
-**Epitech MSc Pro 2026 - T-DAT-901-NCY_6**
-
-Projet Big Data Analytics
-
----
-
-<div align="center">
-
-**⭐ Star ce projet si tu l'as trouvé utile !**
-
-Made with ❤️ by Epitech MSc Pro 2026
-
-</div>
