@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar styles */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-thumb-dark-hover::-webkit-scrollbar-thumb {
+    background-color: #1e2329;
+    border-radius: 4px;
+  }
+
+  .scrollbar-track-transparent::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thumb-dark-border:hover::-webkit-scrollbar-thumb {
+    background-color: #2b3139;
+  }
+}
+
+/* Lightweight Charts container fixes */
+.tv-lightweight-charts {
+  position: relative;
+}
+
+/* Smooth transitions for all elements */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom focus styles */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #0ecb81;
+  outline-offset: 2px;
+}
+
+/* Animation for new trades */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Custom number input (remove spinners) */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Gradient backgrounds */
+.gradient-green {
+  background: linear-gradient(135deg, #0ecb81 0%, #0aa968 100%);
+}
+
+.gradient-red {
+  background: linear-gradient(135deg, #f6465d 0%, #d93848 100%);
+}
+
+/* Custom selection colors */
+::selection {
+  background-color: #0ecb81;
+  color: white;
+}
+
+/* Loading skeleton pulse */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Chart tooltip custom styles */
+.chart-tooltip {
+  background: rgba(22, 26, 30, 0.95);
+  border: 1px solid #2b3139;
+  border-radius: 8px;
+  padding: 8px 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* Grid layout helpers */
+.trading-grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) minmax(600px, 7fr) minmax(250px, 3fr);
+  gap: 0;
+  height: calc(100vh - 140px);
+}
+
+@media (max-width: 1280px) {
+  .trading-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+}
+
+/* Professional card hover effect */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(14, 203, 129, 0.1);
+  border-color: #0ecb81;
+}
+
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-gray-100 antialiased;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2b3139 #161a1e;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #161a1e;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #2b3139;
+    border-radius: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #3b4149;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-dark-card border border-dark-border rounded-lg p-4;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-trade-green text-white rounded-lg hover:bg-opacity-90 transition-all duration-200 font-medium;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-dark-hover text-gray-300 rounded-lg hover:bg-opacity-80 transition-all duration-200 font-medium;
+  }
+
+  .price-up {
+    @apply text-trade-green;
+  }
+
+  .price-down {
+    @apply text-trade-red;
+  }
+
+  .badge {
+    @apply px-2 py-1 rounded text-xs font-semibold;
+  }
+
+  .badge-up {
+    @apply bg-trade-green bg-opacity-10 text-trade-green;
+  }
+
+  .badge-down {
+    @apply bg-trade-red bg-opacity-10 text-trade-red;
+  }
+
+  /* ApexCharts styling */
+  .apex-chart-wrapper {
+    @apply w-full;
+  }
+
+  .apexcharts-tooltip {
+    @apply bg-dark-card border border-dark-border !important;
+  }
+
+  .apexcharts-tooltip-title {
+    @apply bg-dark-bg border-b border-dark-border !important;
+  }
+
+  .apexcharts-menu {
+    @apply bg-dark-card border border-dark-border !important;
+  }
+
+  .apexcharts-menu-item:hover {
+    @apply bg-dark-hover !important;
+  }
+
+  .apexcharts-toolbar {
+    @apply z-10 !important;
+  }
+
+  .apexcharts-legend-text {
+    @apply text-gray-300 !important;
+  }
+}
